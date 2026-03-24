@@ -1,0 +1,24 @@
+local function loadScript(url, name)
+    local success, err = pcall(function()
+        print("Loading "..name.." script...")
+        loadstring(game:HttpGet(url))()
+        print(name.." loaded successfully!")
+    end)
+
+    if not success then
+        warn("Failed to load "..name..": "..err)
+    end
+end
+
+if game.PlaceId == 920587237 then -- Adopt Me
+    loadScript("https://cdn.sourceb.in/bins/DnQKBciuT0/0", "Adopt Me")
+
+elseif game.PlaceId == 142823291 then -- MM2
+    loadScript("https://cdn.sourceb.in/bins/fLKlMbqiHO/0", "MM2")
+
+elseif game.PlaceId == 109983668079237 then -- SAB
+    loadScript("https://cdn.sourceb.in/bins/Rmxl0Gwx56/0", "SAB")
+
+else
+    warn("Game not supported by this 3-in-1 script.")
+end
